@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Video Bed</title>
+  <style>
+    :root { color-scheme: dark; }
+    html, body { margin: 0; min-height: 100%; background: #111; color: #fff; font-family: Arial, "Microsoft YaHei", sans-serif; }
+    body { display: grid; place-items: center; min-height: 100vh; }
+    .wrap { width: min(920px, calc(100vw - 24px)); }
+    .box { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 20px; }
+    h1 { margin: 0 0 12px; font-size: 22px; }
+    p { margin: 8px 0; line-height: 1.6; color: rgba(255,255,255,.8); }
+    code, input { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    input { width: 100%; box-sizing: border-box; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(0,0,0,.25); color: #fff; }
+    .list { display: grid; gap: 10px; margin-top: 16px; }
+    a { color: #8cb4ff; text-decoration: none; word-break: break-all; }
+    .hint { font-size: 13px; color: rgba(255,255,255,.65); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="box">
+      <h1>GitHub Video Bed</h1>
+      <p>把视频文件放到仓库或 Release 后，这里返回给你可直接引用的地址。</p>
+      <input id="api" readonly value="./videos.json">
+      <div class="list" id="list"></div>
+      <p class="hint">背景页面可直接读取 <code>videos.json</code> 里的 <code>url</code> 字段。</p>
+    </div>
+  </div>
+  <script>
+    fetch('./videos.json').then(r => r.json()).then(data => {
+      const list = document.getElementById('list');
+      list.innerHTML = data.videos.map(v =>
+        `<div><div>${v.name}</div><a href="${v.url}" target="_blank" rel="noreferrer">${v.url}</a></div>`
+      ).join('');
+    }).catch(() => {
+      document.getElementById('list').textContent = 'videos.json 未加载成功';
+    });
+  </script>
+</body>
+</html>
